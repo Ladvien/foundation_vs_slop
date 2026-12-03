@@ -47,16 +47,20 @@ org_of() {
 CRATES=(
     det_rng
     deterministic_solver
-    bevy_orca
     map_elites
     bevy_devshot
-    bevy_stigmergy
     bevy_light_grid
     bevy_speech_bubbles
     emerge-core
     emerge-anim
     emerge-bevy
     emerge-mapper
+    # bevy_orca left on 2026-12-02: Ladvien/bevy_orca moved to Bevy 0.20 (bevy_math 0.20 / glam 0.33) in
+    # Ladvien/bevy_orca#2, merge 88168eb, and is canonical there; crates/bevy_orca here is a frozen
+    # Bevy 0.19 copy (Ladvien/foundation_vs_slop#116), never mirrored again.
+    # bevy_stigmergy left on 2026-12-02: Ladvien/bevy_stigmergy moved to Bevy 0.20 in
+    # Ladvien/bevy_stigmergy#2, merge 9d17e86, and is canonical there; crates/bevy_stigmergy here is a
+    # frozen Bevy 0.19 copy (Ladvien/foundation_vs_slop#116), never mirrored again.
     # bevy_debugger_mcp left on 2026-10-19: Ladvien/bevy_debugger_mcp is now its own source of truth on Bevy 0.20 (Sanctuary decision 0232); crates/bevy_debugger_mcp here is a frozen Bevy 0.19 copy, never mirrored again.
     # bevy_carnage left on 2026-10-19: Ladvien/bevy_carnage is now its own source of truth on Bevy 0.20 (Sanctuary decision 0241); crates/bevy_carnage here is a frozen Bevy 0.19 copy (0.5.64), never mirrored again.
     # **The seven gore leaves that were listed here — `bloodstain`, `bevy_wetmap`, `bevy_viscera`,
@@ -72,11 +76,14 @@ CRATES=(
 #
 # `bevy_light_grid` is here because "illuminance the AI can read" is a question a renderer
 # does not answer; `bevy_speech_bubbles` because a world-space balloon is not something Bevy's text
-# stack does; `bevy_orca` because reciprocal avoidance is a solved algorithm most engines still make
-# you write yourself; `bevy_stigmergy` because coordination-through-the-environment is a whole class
-# of group behaviour that needs no messaging layer; `det_rng` because it is the generator the others'
-# reproducibility rests on and it must be depend-able by anything; and `map_elites` because with
-# `det_rng` extracted its only dependency is finally permissive too. None needs any of the game.
+# stack does; `det_rng` because it is the generator the others' reproducibility rests on and it must
+# be depend-able by anything; and `map_elites` because with `det_rng` extracted its only dependency is
+# finally permissive too. None needs any of the game.
+#
+# `bevy_orca` and `bevy_stigmergy` were public for the reasons this list carried — reciprocal
+# avoidance and coordination-through-the-environment are each a solved idea most engines make you
+# write yourself — and both are still public. They are gone from this list because they are gone from
+# `CRATES`: each is its own source of truth on Bevy 0.20 now, so there is no mirror to create.
 #
 # `map_elites` still does not build entirely alone — it path-depends on `det_rng` as `../det_rng`, so
 # clone the two mirrors as SIBLINGS and it resolves. That is why the pair went public together. Both are standalone-buildable and
@@ -90,8 +97,6 @@ PUBLIC_CRATES=(
     deterministic_solver
     bevy_light_grid
     bevy_speech_bubbles
-    bevy_orca
-    bevy_stigmergy
     det_rng
     map_elites
 )

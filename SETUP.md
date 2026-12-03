@@ -146,9 +146,9 @@ curl -s -X POST http://127.0.0.1:15702 -H 'Content-Type: application/json' \
 
 ## 7. Pushing the extracted crates (only if you maintain them)
 
-Eleven crates under `crates/` mirror to their own private `Ladvien/*` repos via `git subtree split`. `scripts/mirror_crates.sh` re-syncs them; it needs `gh` authenticated and a clean working tree, and refuses any crate missing a README, `CLAUDE.md`, a license, `examples/*.rs`, or the "Vibe Coded" label. Changes flow monorepo → mirror only.
+Ten crates under `crates/` mirror to their own private `Ladvien/*` repos via `git subtree split`. `scripts/mirror_crates.sh` re-syncs them; it needs `gh` authenticated and a clean working tree, and refuses any crate missing a README, `CLAUDE.md`, a license, `examples/*.rs`, or the "Vibe Coded" label. Changes flow monorepo → mirror only. A crate whose standalone repository has become the source of truth is removed from `CRATES` — `bevy_orca`, `bevy_stigmergy`, `bevy_carnage` and `bevy_debugger_mcp` are on Bevy 0.20 in their own repos and are not mirrored from here.
 
-`bevy_debugger_mcp` is the one that arrived by the opposite route — `git subtree add`, history intact — and its nested `crates/bevy_debugger_bevy` travels with it as part of the same mirror.
+`bevy_debugger_mcp` is the one that arrived by the opposite route — `git subtree add`, history intact — and its nested `crates/bevy_debugger_bevy` would have travelled with it as part of the same mirror. It is not mirrored either any more: `Ladvien/bevy_debugger_mcp` is the source of truth on Bevy 0.20.
 
 ## 8. Things that will bite you
 

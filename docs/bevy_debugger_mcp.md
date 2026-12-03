@@ -239,7 +239,7 @@ If you change that ordering, re-verify against a running game. Note the failure 
 
 ## Hacking on the debugger
 
-It is in this repo — `crates/bevy_debugger_mcp/` — so edit it and rebuild. There is no pin to bump and no sibling checkout to keep in sync; both were deleted along with `scripts/sync_debugger.sh` when the crate was vendored in. Changes flow **monorepo → mirror**, like every other crate: `scripts/mirror_crates.sh` pushes `crates/bevy_debugger_mcp/` out to `Ladvien/bevy_debugger_mcp` with `git subtree split`, and nothing is ever pulled back.
+It is in this repo — `crates/bevy_debugger_mcp/` — so edit it and rebuild. There is no pin to bump and no sibling checkout to keep in sync; both were deleted along with `scripts/sync_debugger.sh` when the crate was vendored in. Changes used to flow **monorepo → mirror** like the other crates; since 2026-10-19 that direction is closed (`Sanctuary decision 0232`): `Ladvien/bevy_debugger_mcp` is the source of truth on Bevy 0.20, the copy here is frozen on 0.19, and `bevy_debugger_mcp` is not in `CRATES` in `scripts/mirror_crates.sh`. Work that belongs to the live debugger goes to that repository.
 
 `crates/bevy_debugger_mcp/CLAUDE.md` carries the crate's own non-negotiables. The one that matters most: **nothing in `bevy_debugger_bevy` may be able to touch the OS**, enforced by `crates/bevy_debugger_mcp/crates/bevy_debugger_bevy/tests/leaf.rs`, which pins the five-crate dependency list and fails on any source mentioning `enigo`, `xdotool`, `CGEvent`, `SendInput`, `winit` or `unsafe`.
 
