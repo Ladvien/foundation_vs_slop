@@ -16,8 +16,13 @@ on:
   push:
     branches: [main]
   pull_request:
-  # 03:00 UTC daily, for `search-parallel-nightly` below. `workflow_dispatch` so it can also be run on
-  # demand — which is what you want after touching the search or the sim, rather than waiting a day.
+  # 03:00 UTC daily, for `search-parallel-nightly` below, and for nothing that runs on big: every job with
+  # `runs-on: [self-hosted, big]` says `if: github.event_name != 'schedule'`. Until 2026-12-22 they had no
+  # such line and ran along: main had not moved since 2026-12-03, so the same commit was tested 20 evenings in
+  # a row (20 failures), and each time the four took up to 14 GB of the 32 GB of a host that other services
+  # answer from: it ran out of memory on 13 of 13 evenings measured. A push or a pull request tests them.
+  # `workflow_dispatch` so it can also be run on demand — which is what you want after touching the search or
+  # the sim, rather than waiting a day.
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
@@ -53,6 +58,7 @@ concurrency:
 jobs:
   test:
     name: test (pure-CPU, hard gate)
+    if: github.event_name != 'schedule'
     runs-on: [self-hosted, big]
     steps:
       - uses: actions/checkout@v4
@@ -123,6 +129,7 @@ jobs:
   # hides every suite after it, which is the whole reason the above went unnoticed.
   harness:
     name: replay + liveness (headless, GPU-free) — advisory, see note above
+    if: github.event_name != 'schedule'
     runs-on: [self-hosted, big]
     continue-on-error: true
     steps:
@@ -187,6 +194,7 @@ jobs:
   # concern validated at ship time, not a determinism one.
   release-determinism:
     name: determinism (release profile)
+    if: github.event_name != 'schedule'
     runs-on: [self-hosted, big]
     env:
       CARGO_PROFILE_RELEASE_LTO: "false"
@@ -289,6 +297,7 @@ jobs:
   # ---------------------------------------------------------------------------
   site:
     name: demo site (fifteen wasm modules)
+    if: github.event_name != 'schedule'
     runs-on: [self-hosted, big]
     steps:
       - uses: actions/checkout@v4
